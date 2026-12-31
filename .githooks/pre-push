@@ -24,7 +24,7 @@ empty_tree=4b825dc642cb6eb9a060e54bf8d69288fbee4904
 # they're code for this check even though they're config.
 #
 # Keep this in step with the `code` filter in .github/workflows/ci.yaml; nothing checks it.
-code_pattern='^(src/|tests/|scripts/|\.githooks/|\.github/(workflows|scripts)/)|^(package(-lock)?\.json|\.npmrc|\.nvmrc|\.editorconfig|vitest\.config\..*|eslint\.config\..*|\.prettierrc.*|\.prettierignore|sonar-project.properties|wrangler.jsonc)$|\.sh$'
+code_pattern='^(src/|tests/|scripts/|\.githooks/|\.github/(workflows|scripts)/)|^(package(-lock)?\.json|\.npmrc|\.nvmrc|\.editorconfig|vitest\.config\..*|eslint\.config\..*|\.prettierrc.*|\.prettierignore|sonar-project.properties|cloudflare.config.ts)$|\.sh$'
 
 # Git passes the destination remote's name as $1 to pre-push -- use it rather than
 # hardcoding "origin", so a push to a differently-named or second remote resolves its

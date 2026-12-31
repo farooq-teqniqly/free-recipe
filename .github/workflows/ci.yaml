@@ -61,7 +61,7 @@ jobs:
               - ".prettierrc*"
               - ".prettierignore"
               - "sonar-project.properties"
-              - "wrangler.jsonc"
+              - "cloudflare.config.ts"
 
   build:
     needs: changes

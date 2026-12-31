@@ -3,7 +3,7 @@ import globals from "globals";
 import { layerBoundaries } from "./scripts/eslint-layer-boundaries.js";
 
 export default [
-  { ignores: ["node_modules/", "coverage/", "dist/", ".wrangler/"] },
+  { ignores: ["node_modules/", "coverage/", "dist/", ".wrangler/", ".cloudflare/"] },
   js.configs.recommended,
   {
     languageOptions: {

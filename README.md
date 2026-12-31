@@ -4,7 +4,7 @@ A JavaScript API for recipes, running as a Cloudflare Worker.
 
 ## Required tooling
 
-- Node.js 22 or newer
+- Node.js 22.19 or newer
 - [actionlint](https://github.com/rhysd/actionlint/releases) and
   [ShellCheck](https://github.com/koalaman/shellcheck/releases) on `PATH`, used by the git hooks
 - [jq](https://jqlang.org/download/) on `PATH`, used by the `pr-review-loop` skill
@@ -18,4 +18,5 @@ A JavaScript API for recipes, running as a Cloudflare Worker.
 | `npm test` | Run the tests |
 | `npm run lint` | Lint, including the layer boundary rule |
 | `npm run format:check` | Check formatting |
-| `npm run build` | Dry-run deploy |
+| `npm run build` | Build the Worker with `cf` |
+| `npm run deploy` | Deploy to Cloudflare (run `npx cf auth login` first) |

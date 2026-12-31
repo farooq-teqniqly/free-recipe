@@ -1,6 +1,0 @@
-{
-  "name": "free-recipe",
-  "main": "src/index.js",
-  "compatibility_date": "2026-10-26",
-  "observability": { "enabled": true },
-}
