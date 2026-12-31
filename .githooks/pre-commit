@@ -1,7 +1,7 @@
 #!/bin/sh
 #
 # Pre-commit hook:
-#   1. format staged JS, JSON, CSS, HTML and YAML files with Prettier. Formatted files
+#   1. format staged JS, TS, JSON, CSS, HTML and YAML files with Prettier. Formatted files
 #      are re-staged so the commit contains the formatted result. A partially staged file
 #      fails the commit, because re-staging it would sweep in the unstaged edits.
 #   2. lint staged workflow and shell files with actionlint and ShellCheck. Both are
@@ -117,12 +117,12 @@ docs_reminder() {
 
 docs_reminder
 
-reject_partially_staged '*.js' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.html' '*.yml' '*.yaml' \
+reject_partially_staged '*.js' '*.ts' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.html' '*.yml' '*.yaml' \
 	'*.sh' '.githooks/*'
 
 lint_staged
 
-staged_to "$tmp/format" '*.js' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.html' '*.yml' '*.yaml'
+staged_to "$tmp/format" '*.js' '*.ts' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.html' '*.yml' '*.yaml'
 [ -s "$tmp/format" ] || exit 0
 
 # Prettier is a devDependency, so it only exists after `npm ci`. Without it the hook cannot
