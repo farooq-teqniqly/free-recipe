@@ -1,0 +1,54 @@
+#!/bin/sh
+#
+# commit-msg hook: enforce Conventional Commits on the subject line and reject default tool
+# attribution anywhere in the message.
+# Format:  type(optional-scope)!: description
+# Example: feat(client): add game log endpoint
+#
+msg_file="$1"
+
+if [ -z "$msg_file" ] || [ ! -r "$msg_file" ]; then
+	echo "commit-msg hook: message file '$msg_file' is missing or unreadable." >&2
+	exit 2
+fi
+
+# Default tool attribution is replaced by the repo's own line (see CLAUDE-baseline.md). It is
+# checked before the exemption below, so merge and revert messages are covered too, and only
+# on the message itself: comment lines and the diff `git commit -v` appends are dropped, and
+# only lines that credit a tool match, so a human co-author or prose that mentions the phrases
+# passes. LC_ALL=C: in a UTF-8 locale Git Bash's grep cannot match the emoji that starts the
+# default line, so it would slip through.
+if sed '/^# -\{8,\} >8 -\{8,\}$/,$d' "$msg_file" | grep -v '^#' |
+	LC_ALL=C grep -Eiq '^[^[:alnum:]]*generated with \[?claude|^claude-session:|^co-authored-by:.*(claude|anthropic)|https://claude\.ai/code/session'; then
+	echo "Aborting commit: the message carries a default tool attribution." >&2
+	echo "  Remove Co-Authored-By, Claude-Session, and 'Generated with' lines; end with the" >&2
+	echo "  attribution line in CLAUDE-baseline.md instead." >&2
+	exit 1
+fi
+
+# First non-comment, non-blank line = the subject.
+subject=$(grep -v '^#' "$msg_file" | sed '/^[[:space:]]*$/d' | head -n1)
+
+# Let git-generated commits through (merge, revert, fixup!/squash! autosquash).
+case "$subject" in
+	"Merge "*|"Revert "*|"fixup! "*|"squash! "*|"amend! "*)
+		exit 0
+		;;
+esac
+
+types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
+pattern="^(${types})(\([a-z0-9._-]+\))?!?: .+"
+
+if printf '%s' "$subject" | grep -Eq "$pattern"; then
+	exit 0
+fi
+
+echo "Aborting commit: subject does not follow Conventional Commits." >&2
+echo "" >&2
+echo "  Got:      $subject" >&2
+echo "  Expected: <type>(<scope>)?<!>?: <description>   (scope and ! are optional)" >&2
+echo "  Types:    feat fix docs style refactor perf test build ci chore revert" >&2
+echo "  Examples: docs: document rate-limit handling" >&2
+	echo "            feat(api): add review-requested search" >&2
+	echo "            fix!: drop legacy last-seen marker format" >&2
+exit 1

@@ -1,0 +1,5 @@
+# The review bots installed on this repo, one per line. wait-for-bots.sh waits for these, so
+# remove the ones this repo does not use. Known names: qodo, sonarcloud, gitguardian.
+qodo
+sonarcloud
+gitguardian

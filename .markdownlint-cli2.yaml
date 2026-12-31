@@ -1,0 +1,17 @@
+# Markdown lint for the root documents, .github/ and docs/, run by .github/workflows/docs-lint.yaml.
+# Rules that fight this repo's prose style (hard-wrapped lines, tables, inline HTML) are off;
+# the rest are on, including link-fragment checking (MD051).
+config:
+  default: true
+  MD013: false
+  MD033: false
+  MD041: false
+  MD060: false
+  MD024:
+    siblings_only: true
+globs:
+  - "*.md"
+  - ".github/*.md"
+  - "docs/**/*.md"
+ignores:
+  - "docs/pr-reviews/**"

@@ -1,0 +1,28 @@
+# Rejects a pull request description that carries a default tool attribution. The commit-msg
+# hook covers commit messages only, and only on machines where the hooks are on. Separate from
+# ci.yaml because it must also run when the description is edited.
+name: PR description
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      # The same pattern as the commit-msg hook. Only lines that credit a tool match, so a
+      # human co-author or prose that mentions the phrases passes.
+      - name: Check for default tool attribution
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s\n' "$PR_BODY" |
+            LC_ALL=C grep -Eiq '^[^[:alnum:]]*generated with \[?claude|^claude-session:|^co-authored-by:.*(claude|anthropic)|https://claude\.ai/code/session'; then
+            echo "::error::The description carries a default tool attribution; use the line in CLAUDE-baseline.md." >&2
+            exit 1
+          fi
