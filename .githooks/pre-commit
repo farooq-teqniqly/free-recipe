@@ -106,7 +106,7 @@ docs_reminder() {
 			printf 'removed directory %s' "$dir"
 			break
 		done) || true
-	if [ -z "$reason" ] && [ -n "$(git diff --cached --name-only -- '.githooks/' 'package.json' '.nvmrc' 'wrangler.jsonc' 'eslint.config.*' 'vitest.config.*')" ]; then
+	if [ -z "$reason" ] && [ -n "$(git diff --cached --name-only -- '.githooks/' 'package.json' '.nvmrc' 'cloudflare.config.ts' 'eslint.config.*' 'vitest.config.*')" ]; then
 		reason="tooling change"
 	fi
 

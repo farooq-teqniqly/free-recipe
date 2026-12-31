@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "prepare": "node scripts/install-hooks.js",
@@ -12,12 +12,14 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build": "wrangler deploy --dry-run --outdir dist",
-    "dev": "wrangler dev"
+    "build": "cf build",
+    "dev": "cf dev",
+    "deploy": "cf deploy"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@vitest/coverage-v8": "^5.0.5",
+    "cf": "^1.4.0",
     "eslint": "^10.13.0",
     "globals": "^17.13.0",
     "prettier": "^3.9.10",
